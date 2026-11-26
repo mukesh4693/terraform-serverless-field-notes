@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f7f2">
+
+    <title>Field Notes | My Notebook</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a class="brand" href="#">
+        <span class="brand-mark">f.</span>
+        <span>fieldnotes<span class="brand-period">.</span></span>
+    </a>
+
+    <div class="topbar-right">
+        <span class="sync-indicator">
+            <span class="sync-dot"></span>
+            Your thoughts, in one place
+        </span>
+
+        <span class="avatar">✳</span>
+    </div>
+
+</header>
+
+<main class="page-shell">
+
+    <section class="intro">
+
+        <div>
+            <p class="eyebrow">A LITTLE SPACE FOR BIG IDEAS</p>
+
+            <h1>
+                Make room for<br>
+                <em>your thoughts.</em>
+            </h1>
+
+            <p class="intro-copy">
+                A quiet corner to capture the things you don't want to forget.
+            </p>
+        </div>
+
+        <div class="intro-art">
+            <span class="art-sun"></span>
+            <span class="art-leaf leaf-one"></span>
+            <span class="art-leaf leaf-two"></span>
+            <span class="art-stem"></span>
+        </div>
+
+    </section>
+
+    <section class="workspace">
+
+        <!-- CREATE NOTE -->
+
+        <section class="composer panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <p class="eyebrow">START WITH A THOUGHT</p>
+                    <h2>Write a new note</h2>
+                </div>
+
+                <span class="compose-icon">✎</span>
+
+            </div>
+
+            <form id="noteForm">
+
+                <label for="title">Title</label>
+
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    maxlength="100"
+                    placeholder="Give this thought a name..."
+                    required
+                >
+
+                <div class="label-row">
+                    <label for="content">Your note</label>
+                    <span class="field-hint">Take your time</span>
+                </div>
+
+                <textarea
+                    id="content"
+                    name="content"
+                    rows="6"
+                    placeholder="It starts with a blank page..."
+                    required
+                ></textarea>
+
+                <div class="composer-footer">
+
+                    <p class="privacy-hint">
+                        ✦ Just write. You can tidy it up later.
+                    </p>
+
+                    <button
+                        type="submit"
+                        id="saveButton"
+                        class="primary-button"
+                    >
+                        <span>Save note</span>
+                        <span>↗</span>
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p
+                id="message"
+                class="status-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
+        <!-- NOTES COLLECTION -->
+
+        <section class="notes-section">
+
+            <div class="notes-heading">
+
+                <div>
+                    <p class="eyebrow">THE THINGS YOU'VE KEPT</p>
+
+                    <div class="title-line">
+                        <h2>Your collection</h2>
+
+                        <span id="noteCount" class="count-pill">
+                            0 notes
+                        </span>
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    id="refreshButton"
+                    class="text-button"
+                >
+                    <span>↻</span> Refresh
+                </button>
+
+            </div>
+
+            <div class="notes-toolbar">
+
+                <label class="search-box" for="searchNotes">
+
+                    <span>⌕</span>
+
+                    <input
+                        id="searchNotes"
+                        type="search"
+                        placeholder="Search your notes..."
+                        autocomplete="off"
+                    >
+
+                    <kbd>/</kbd>
+
+                </label>
+
+                <span class="collection-caption">
+                    A collection of your moments
+                </span>
+
+            </div>
+
+            <div
+                id="notesContainer"
+                class="notes-grid"
+                aria-live="polite"
+                aria-busy="true"
+            >
+                <div class="loading-state">
+                    <span class="loader"></span>
+                    Gathering your notes...
+                </div>
+            </div>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <span class="footer-mark">f.</span>
+
+    <span>Made for the thoughts worth keeping.</span>
+
+    <span class="footer-right">
+        FIELD NOTES · YOUR PERSONAL NOTEBOOK
+    </span>
+
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>
